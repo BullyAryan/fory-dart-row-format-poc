@@ -1,0 +1,9 @@
+name: fory_row_poc
+description: Proof-of-concept for Fory row format in Dart (GSoC 2026 — Issue #3375)
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.24.0
