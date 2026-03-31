@@ -157,7 +157,10 @@ class BinaryRowWriter {
     final size = bytes.length;
     // Pack into a single 64-bit descriptor: (offset << 32) | size
     // Written as a little-endian int64 in the fixed slot.
-    final descriptor = (relativeOffset << 32) | size;
+
+    // Mask size to 32 bits explicitly — guards against dart2js 53-bit integer
+    // truncation on web targets. Deterministic on all Dart platforms.
+   final descriptor = (relativeOffset << 32) | (size & 0xFFFFFFFF);
     _fixedBuf.setInt64(
         _fixedRegionOffset + ordinal * 8, descriptor, Endian.little);
     _varData.addAll(bytes);
