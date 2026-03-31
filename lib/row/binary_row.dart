@@ -89,7 +89,7 @@ class BinaryRow {
   /// The slot holds: (relativeOffset << 32) | byteLength  (little-endian int64)
   Uint8List readBytes(int ordinal) {
     final descriptor = _bd.getInt64(_slotOffset(ordinal), Endian.little);
-    final relOffset = (descriptor >> 32) & 0xFFFFFFFF;
+    final relOffset = (descriptor >> 32) & 0xFFFFFFFF; // >>> = unsigned right-shift
     final size = descriptor & 0xFFFFFFFF;
     // relOffset is relative to the START of the row (i.e. baseOffset).
     return Uint8List.sublistView(
